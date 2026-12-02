@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 - Neeraj</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;text-align:center;color:white;
+font-family:Arial,sans-serif;min-height:100vh;
+background:linear-gradient(135deg,#100020,#501078,#100020);
+}
+main{padding:35px 18px;max-width:520px;margin:auto}
+h1{color:#ffdf70;font-size:36px}
+.card{background:#ffffff18;border:1px solid #ffffff55;
+border-radius:22px;padding:25px 18px;margin-top:25px}
+input{width:100%;padding:15px;border-radius:12px;
+border:0;font-size:17px;margin:15px 0}
+button{background:#ffcf45;color:#351500;border:0;
+padding:14px 20px;border-radius:12px;font-weight:bold;
+font-size:16px;margin:8px}
+#result{display:none;line-height:1.8}
+#result h2{color:#ffe27c;font-size:28px}
+footer{margin-top:35px;color:#ffe4a3}
+</style>
+</head>
+<body>
+<main>
+<div style="font-size:55px">🎆🎉✨</div>
+<h1>HAPPY NEW YEAR 2027</h1>
+<p>एक नई शुरुआत, नई खुशियाँ और नए सपने ❤️</p>
+
+<div class="card">
+<h2>अपना नाम लिखें</h2>
+<input id="name" placeholder="अपना नाम लिखें">
+<button onclick="showWish()">शुभकामना देखें 🎁</button>
+
+<div id="result">
+<h2 id="heading"></h2>
+<p>आपका नया साल खुशियों और सफलता से भरा रहे।</p>
+<div style="font-size:55px">🥳🎊🎉</div>
+<p>आपको और आपके परिवार को Happy New Year 2027!</p>
+<button onclick="shareWish()">WhatsApp पर शेयर करें</button>
+</div>
+</div>
+
+<footer>Made with ❤️ by <b>Neeraj</b></footer>
+</main>
+
+<script>
+let params=new URLSearchParams(location.search);
+if(params.get("to"))document.getElementById("name").value=params.get("to");
+
+function showWish(){
+let n=document.getElementById("name").value.trim();
+if(!n){alert("पहले अपना नाम लिखें");return;}
+document.getElementById("heading").innerText="Happy New Year "+n+" 🎉";
+document.getElementById("result").style.display="block";
+}
+function shareWish(){
+let n=document.getElementById("name").value.trim();
+if(!n)return;
+let url=location.origin+location.pathname+"?to="+encodeURIComponent(n);
+let msg="🎉 Happy New Year 2027 "+n+" ❤️\n"+url+"\nCreated by Neeraj";
+window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+}
+</script>
+</body>
+</html>
